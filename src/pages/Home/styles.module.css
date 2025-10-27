@@ -1,0 +1,68 @@
+.main {
+    padding: 1rem 2rem;
+}
+
+.main h4 {
+    padding: 0 0 1rem;
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-areas: 
+    "div1   div2   div3   div4"
+    "table1 table1 table2 table2";
+    gap: 1rem;
+}
+
+.content thead {
+    background-color: #1a1a1a;
+}
+
+.div1,
+.div2, 
+.div3,
+.div4 {
+    background-color: #1a1a1a;
+    padding: 1rem;
+    height: 8rem;
+    text-align: center;
+    border-radius: .5rem;
+}
+
+.table1,
+.table2 {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table1,
+.table2 td, th {
+    padding: .5rem;
+}
+
+.div1 {
+  grid-area: div1;
+}
+
+.div2 {
+  grid-area: div2;
+}
+
+.div3 {
+  grid-area: div3;
+}
+
+.div4 {
+  grid-area: div4;
+}
+
+.table1 {
+  grid-area: table1;
+}
+
+.table2 {
+  grid-area: table2;
+}
