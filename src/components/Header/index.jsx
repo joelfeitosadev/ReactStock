@@ -1,4 +1,5 @@
 import styles from "./styles.module.css"
+import { Link } from "react-router-dom";
 
 export default function Header() {
     return (
@@ -6,8 +7,8 @@ export default function Header() {
             <header className={styles.header}>
                 <h2>REACT STOCK</h2>
                 <nav>
-                    <a href="#">Início</a>
-                    <a href="#">Items</a>
+                    <Link to="/">Início</Link>
+                    <Link to="/items">Items</Link>
                 </nav>
             </header>
         </>
