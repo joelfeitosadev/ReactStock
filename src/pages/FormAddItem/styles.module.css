@@ -1,0 +1,31 @@
+.form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-areas: 
+    "name        quantity    price       category"
+    "description description description description"
+    "save        -           -           -";
+    gap: 1rem;
+    max-width: 80vw;
+    margin: auto;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nameArea { grid-area: name; }
+.quantityArea { grid-area: quantity; }
+.priceArea { grid-area: price; }
+.categoryArea { grid-area: category; }
+.descriptionArea { grid-area: description; }
+.saveButton { grid-area: save; }
+
+input, textarea {
+    background-color: #1a1a1a;
+    border: none;
+    padding: .5rem;
+    border-radius: 4px;
+}
