@@ -1,0 +1,47 @@
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+
+.table thead {
+    background-color: #1a1a1a;
+}
+
+.table td, th {
+    padding: 1rem;
+}
+
+.btnSee {
+  background-color: #58A7FF;
+  margin-right: 1rem;
+  border: none; 
+  transition: background-color 0.2s ease;
+}
+
+.btnUpdate {
+  background-color: #FFF;
+  margin-right: 1rem;
+  color: black;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.btnRemove {
+  background-color: #FF545A;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.btnSee:hover {
+  background-color: #347dd1; 
+}
+
+.btnUpdate:hover {
+  background-color: #bebebe;
+}
+
+.btnRemove:hover {
+  background-color: #ca4347; 
+}
+
