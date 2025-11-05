@@ -12,11 +12,18 @@
     font-weight: 300;
 }
 
-.header nav a {
+.navLink {
     color: white;
     margin-right: 2rem;
+    text-decoration: none;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid transparent; 
 }
 
-.header nav a:hover {
+.navLink:hover {
     color: rgba(255, 255, 255, 0.5);
+}
+
+.activeLink {
+    border-bottom: 2px solid white; 
 }

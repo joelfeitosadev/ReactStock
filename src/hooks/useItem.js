@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-export default function Item() {
+export default function useItem() {
     const [item, setItem] = useState({
         name: "",
         quantity: "",
@@ -9,5 +9,5 @@ export default function Item() {
         description: ""
     })
 
-    return
+    return { item, setItem }
 }
