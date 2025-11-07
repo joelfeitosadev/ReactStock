@@ -1,12 +1,23 @@
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
+import { useEffect, } from "react"
 import styles from "./styles.module.css"
 import useItem from "../../hooks/useItem" 
 import useItemsStorage from "../../hooks/useItemsStorage"
 
 export default function FormAddItem() {
     const { item, setItem } = useItem()
-    const { addItem } = useItemsStorage() 
+    const { items, addItem, updateItem } = useItemsStorage() 
     const navigate = useNavigate()
+    const { itemId } = useParams()
+
+    useEffect(() => {
+        if (itemId) {
+            const itemToEdit = items.find(item => item.id === itemId)
+            if (itemToEdit) {
+                setItem(itemToEdit)
+            }
+        }
+    }, [itemId, items, setItem])
 
     const handleChange = (e) => {
         setItem(currentState => ({
@@ -14,11 +25,18 @@ export default function FormAddItem() {
             [e.target.name]: e.target.value
         }))
     }
+
     const handleSubmit = (ev) => {
-        ev.preventDefault()         
-        addItem(item)         
-        setItem({ name: "", quantity: "", price: "", category: "", description: "" })
-        navigate("/items") 
+        ev.preventDefault()    
+
+        if (itemId) {
+            updateItem(itemId, item)
+            navigate("/items")
+        } else {
+            addItem(item)         
+            setItem({ name: "", quantity: "", price: "", category: "", description: "" })
+            navigate("/items")
+        }               
     }
 
     return(
