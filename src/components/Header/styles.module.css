@@ -6,7 +6,8 @@
     padding: 1rem 2rem;
 }
 
-.navLink {
+.navLink,
+.navLinkLogo{
     color: white;
     margin-right: 2rem;
     text-decoration: none;
