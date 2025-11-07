@@ -1,6 +1,34 @@
+import useItemsStorage from "../../hooks/useItemsStorage"
 import styles from "./styles.module.css"
+import { Link } from "react-router-dom"
+
+function getCutoffDate() {
+    const today = new Date();
+    const tenDaysAgo = new Date(today);
+    tenDaysAgo.setDate(today.getDate() - 10);
+    return tenDaysAgo;
+}
 
 export default function Home() {
+    const { items } = useItemsStorage()
+
+    const allCategories = items.map(item => item.category)
+    const uniqueCategories = new Set(allCategories)
+    const itemsDiversity = uniqueCategories.size
+    const inventory = items.reduce((acc, item) => acc + (+item.quantity), 0)
+    const cutoffDate = getCutoffDate();
+    const recentItems = items.filter(item => {
+        if (!item.createdAt) return false;
+        const itemDate = new Date(item.createdAt); 
+        
+        return itemDate >= cutoffDate;
+    });
+    
+    const recentItemsCount = recentItems.length;
+
+    const lowStockItems = items.filter(item => +item.quantity <= 10); 
+    const lowStockCount = lowStockItems.length; 
+
     return (
         <>
             <main className={styles.main}>            
@@ -8,15 +36,19 @@ export default function Home() {
                 <section className={styles.content}>
                     <div className={styles.div1}>
                         <p>Diversidade de itens</p>
+                        <p className={styles.number}>{itemsDiversity}</p>
                     </div>
                     <div className={styles.div2}>
                         <p>Inventário total</p>
+                        <p className={styles.number}>{inventory}</p>
                     </div>
                     <div className={styles.div3}>
                         <p>Itens recentes</p>
+                        <p className={styles.number}>{recentItemsCount}</p>
                     </div>
                     <div className={styles.div4}>
                         <p>Itens acabando</p>
+                        <p className={styles.number}>{lowStockCount}</p>
                     </div>
                     <table className={styles.table1}>
                         <thead>
@@ -26,12 +58,20 @@ export default function Home() {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>linha 1</td>
-                            </tr>
-                            <tr>
-                                <td>linha 2</td>
-                            </tr>
+                            {items.map(item => {
+                                const itemDate = new Date(item.createdAt)
+                                
+                                return itemDate >= cutoffDate ? (
+                                    <tr className={styles.recentItem}>
+                                                <td>{item.name}</td>
+                                                <td>
+                                                    <Link to={`/items/${item.id}`}>
+                                                        <button>Ver</button>
+                                                    </Link>
+                                                </td>
+                                            </tr>
+                                ) : null
+                            })}
                         </tbody>
                     </table>
                     <table className={styles.table2}>
@@ -43,12 +83,19 @@ export default function Home() {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>linha 1</td>
-                            </tr>
-                            <tr>
-                                <td>linha 2</td>
-                            </tr>
+                            {items.map(item => {
+                                return +item.quantity <= 10 ? (
+                                    <tr className={styles.recentItem}>
+                                        <td>{item.name}</td>
+                                        <td>{item.quantity}</td>
+                                        <td>
+                                            <Link to={`/items/${item.id}`}>
+                                                <button>Ver</button>
+                                            </Link>
+                                        </td>
+                                    </tr>
+                                ) : null
+                            })}
                         </tbody>
                     </table>
                 </section>
