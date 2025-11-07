@@ -29,16 +29,16 @@ export default function useItemsStorage() {
     }
 
     const removeItem = (id) => {
-        const newItemsArray = items.filter(item => item.id !== id);
-        
-        setItems(newItemsArray);
-        saveToStorage(newItemsArray);
-    }
+        const newItemsArray = items.filter(item => item.id !== id)
+        setItems(newItemsArray)
+        saveToStorage(newItemsArray)
+    }        
+    
 
-    const updateItem = (id, updatedData) => {
+    const updateItem = (idItemToEdit, updatedData) => {
         const newItemsArray = items.map(item => {
             
-            if (item.id === id) {
+            if (item.id === idItemToEdit) {
                 return { 
                     ...item, 
                     ...updatedData, 
