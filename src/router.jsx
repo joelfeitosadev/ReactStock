@@ -28,6 +28,9 @@ const router = createBrowserRouter([
                 {
                     path: ":itemId", 
                     element: <Item />
+                },{
+                    path: ":itemId/edit",
+                    element: <FormAddItem />
                 }
             ]
         }]
