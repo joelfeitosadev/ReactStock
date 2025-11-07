@@ -1,5 +1,5 @@
 import styles from "./styles.module.css"
-import { NavLink } from "react-router-dom";
+import { NavLink} from "react-router-dom";
 
 export default function Header() {
     const getNavLinkClass = ({ isActive }) => {
@@ -9,7 +9,9 @@ export default function Header() {
     return (
         <>
             <header className={styles.header}>
-                <h2>REACT STOCK</h2>
+                <NavLink to="/" className={styles.navLinkLogo}>
+                    <h2>REACT STOCK</h2>
+                </NavLink>
                 <nav>
                     <NavLink to="/"  end className={getNavLinkClass}>Início</NavLink>
                     <NavLink to="/items" className={getNavLinkClass}>Items</NavLink>
