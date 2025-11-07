@@ -15,6 +15,7 @@
     "div1   div2   div3   div4"
     "table1 table1 table2 table2";
     gap: 1rem;
+    align-items: start;
 }
 
 .content thead {
@@ -38,9 +39,10 @@
   width: 100%;
 }
 
-.table1,
-.table2 td, th {
+.table1 td, .table1 th,
+.table2 td, .table2 th {
     padding: .5rem;
+    text-align: start;
 }
 
 .div1 {
@@ -65,4 +67,26 @@
 
 .table2 {
   grid-area: table2;
+}
+
+.number {
+  font-size: 3rem;
+  padding: 1rem;
+}
+
+.recentItem td {
+  padding: 1rem;
+  justify-content: space-between;
+}
+
+.recentItem button {
+  background-color: #FFF;
+  margin-right: 1rem;
+  color: black;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.recentItem button:hover {
+  background-color: #bebebe;
 }
