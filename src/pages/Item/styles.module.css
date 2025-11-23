@@ -1,11 +1,9 @@
-/* Wrapper principal */
 .itemWrapper {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem; /* Espaçamento entre as seções */
+    gap: 1.5rem; 
 }
 
-/* Linha 1: Título e Botões */
 .header {
     display: flex;
     justify-content: space-between;
@@ -17,13 +15,13 @@
     font-weight: 300;
 }
 
-/* Botões */
 .btn {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     margin-left: 1rem;
+    margin-right: 1rem;
     color: white;
     font-weight: bold;
 }
@@ -33,11 +31,6 @@
     color: black;
 }
 
-.btnDelete {
-    background-color: #dc3545; /* Vermelho */
-}
-
-/* Linha 2: Caixas de Informação */
 .infoBoxes {
     display: flex;
     gap: 1rem;
@@ -49,10 +42,13 @@
     border-radius: .5rem;
 }
 
-/* Linha 4: Timestamps (Data) */
 .timestamps {
     display: flex;
     gap: 2rem;
     font-size: 0.9rem;
     color: #aaa;
+}
+
+.btnUpdate:hover {
+    background-color: hsla(0, 0%, 100%, 0.5);
 }

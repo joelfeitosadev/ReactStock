@@ -1,6 +1,7 @@
-import { useParams, Link, useNavigate } from "react-router-dom"
+import { useParams, Link } from "react-router-dom"
 import styles from "./styles.module.css"
 import useItemsStorage from "../../hooks/useItemsStorage"
+import DeleteButton from "../../components/DeleteButton.jsx";
 
 function formatedDate(dateString) {
     if (!dateString) {
@@ -18,13 +19,6 @@ export default function Item() {
     const { itemId } = useParams()
     const { items, removeItem } = useItemsStorage()
     const item = items.find(item => item.id === itemId)
-
-    const handleRemove = () => {
-        if (confirm("Tem certeza que deseja excluir este item?")) {
-            removeItem(item.id)
-            navigate("/items") 
-        }
-    }
 
     if (!item) {
         return (
@@ -44,7 +38,7 @@ export default function Item() {
                     <Link to={`/items/${item.id}/edit`}>
                         <button className={`${styles.btn} ${styles.btnUpdate}`}>Atualizar</button>
                     </Link>
-                    <button className={`${styles.btn} ${styles.btnDelete}`} onClick={handleRemove}>Excluir</button>
+                    <DeleteButton itemId={item.id} itemName={item.name} />
                 </div>
             </div>
 
