@@ -1,17 +1,10 @@
 import styles from './styles.module.css'
 import useItemsStorage from "../../hooks/useItemsStorage"
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
+import DeleteButton from '../../components/DeleteButton.jsx'
 
 export default function AllItems() {
     const { items, removeItem, updateItem } = useItemsStorage()
-    const navigate = useNavigate()
-
-    const handleRemove = (id) => {
-        if (confirm("Tem certeza que deseja excluir este item?")) {
-            removeItem(id)
-            navigate("/items") 
-        }
-    }
 
     return (
         <>
@@ -41,9 +34,7 @@ export default function AllItems() {
                                         Atualizar
                                     </button>
                                 </Link>
-                                <button className={styles.btnRemove} onClick={() => handleRemove(item.id)}>
-                                    Excluir
-                                </button>
+                                <DeleteButton itemId={item.id} itemName={item.name} />
                             </td>
                         </tr>
                     ))}

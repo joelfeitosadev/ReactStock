@@ -27,12 +27,6 @@
   transition: background-color 0.2s ease;
 }
 
-.btnRemove {
-  background-color: #FF545A;
-  border: none;
-  transition: background-color 0.2s ease;
-}
-
 .btnSee:hover {
   background-color: #347dd1; 
 }
@@ -40,8 +34,3 @@
 .btnUpdate:hover {
   background-color: #bebebe;
 }
-
-.btnRemove:hover {
-  background-color: #ca4347; 
-}
-
