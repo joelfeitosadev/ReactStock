@@ -1,10 +1,10 @@
 export default class StockItem {
   constructor({ name, description, quantity, price, category }) {
-    this.id = crypto.randomUUID() // Gera o ID aqui
+    this.id = crypto.randomUUID() 
     this.name = name
     this.description = description
-    this.quantity = +quantity // Garante que é número
-    this.price = +price     // Garante que é número
+    this.quantity = +quantity 
+    this.price = +price    
     this.category = category
     this.createdAt = new Date()
     this.updatedAt = new Date()
