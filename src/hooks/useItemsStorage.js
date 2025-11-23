@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StockItem from "../entities/StockItem"
 
 const saveToStorage = (items) => {
     localStorage.setItem("stock-items", JSON.stringify(items));
@@ -16,12 +17,7 @@ export default function useItemsStorage() {
     })
 
     const addItem = (itemData) => {
-        const newItem = { 
-            ...itemData, 
-            id: crypto.randomUUID(),
-            createdAt: new Date(),
-            updatedAt: new Date()
-        }
+        const newItem = new StockItem(itemData)
 
         const newItemsArray = [...items, newItem];
         setItems(newItemsArray);
