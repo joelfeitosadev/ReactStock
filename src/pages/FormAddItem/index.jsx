@@ -1,11 +1,18 @@
 import { useNavigate, useParams } from "react-router-dom"
-import { useEffect, } from "react"
+import { useEffect, useState } from "react"
 import styles from "./styles.module.css"
-import useItem from "../../hooks/useItem" 
 import useItemsStorage from "../../hooks/useItemsStorage"
 
+const defaultItem = {
+    name: "",
+    description: "",
+    quantity: 0,
+    price: 0,
+    category: ""
+}
+
 export default function FormAddItem() {
-    const { item, setItem } = useItem()
+    const [ item, setItem ] = useState(defaultItem)
     const { items, addItem, updateItem } = useItemsStorage() 
     const navigate = useNavigate()
     const { itemId } = useParams()
@@ -34,7 +41,7 @@ export default function FormAddItem() {
             navigate("/items")
         } else {
             addItem(item)         
-            setItem({ name: "", quantity: "", price: "", category: "", description: "" })
+            setItem(defaultItem)
             navigate("/items")
         }               
     }
