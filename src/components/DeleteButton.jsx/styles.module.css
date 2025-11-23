@@ -1,0 +1,9 @@
+.btnRemove {
+  background-color: #FF545A;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.btnRemove:hover {
+  background-color: #ca4347; 
+}
