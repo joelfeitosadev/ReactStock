@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import useItemsStorage from "../../hooks/useItemsStorage"
+import useStock from "../../hooks/useStock"
 import PropTypes from "prop-types"
 import styles from "./styles.module.css"
 
@@ -8,12 +8,12 @@ DeleteButton.propTypes = {
     ItemName: PropTypes.string          
 }   
 export default function DeleteButton({ itemId, ItemName = "o item" }) {
-    const { removeItem } = useItemsStorage()
+    const { deleteItem } = useStock()
     const navigate = useNavigate()
 
     const handleDelete = () => {
         if(confirm(`Tem certeza que deseja excluir ${ItemName}?`)) {
-            removeItem(itemId)
+            deleteItem(itemId)
             navigate("/items")
         }
     }

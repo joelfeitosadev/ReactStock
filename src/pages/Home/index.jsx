@@ -1,4 +1,4 @@
-import useItemsStorage from "../../hooks/useItemsStorage"
+import useStock from "../../hooks/useStock"
 import styles from "./styles.module.css"
 import { Link } from "react-router-dom"
 import { useMemo } from "react";
@@ -11,7 +11,7 @@ function getCutoffDate() {
 }
 
 export default function Home() {
-    const { items } = useItemsStorage()
+    const { items } = useStock()
     const cutoffDate = getCutoffDate();
 
     const itemsDiversity = useMemo(() => {
@@ -64,7 +64,7 @@ export default function Home() {
                         <thead>
                             <tr>
                                 <th>Itens Recentes</th>
-                                <th>Açôes</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -89,7 +89,7 @@ export default function Home() {
                             <tr>
                                 <th>Itens Acabando</th>
                                 <th>Qtd.</th>
-                                <th>Açôes</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody>

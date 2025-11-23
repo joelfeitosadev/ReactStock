@@ -1,10 +1,10 @@
 import styles from './styles.module.css'
-import useItemsStorage from "../../hooks/useItemsStorage"
+import useStock from "../../hooks/useStock"
 import { Link } from "react-router-dom"
 import DeleteButton from '../../components/DeleteButton.jsx'
 
 export default function AllItems() {
-    const { items, removeItem, updateItem } = useItemsStorage()
+    const { items } = useStock()
 
     return (
         <>

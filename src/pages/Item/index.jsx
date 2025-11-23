@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom"
 import styles from "./styles.module.css"
-import useItemsStorage from "../../hooks/useItemsStorage"
+import useStock from "../../hooks/useStock"
 import DeleteButton from "../../components/DeleteButton.jsx";
 
 function formatedDate(dateString) {
@@ -17,7 +17,7 @@ function formatedDate(dateString) {
 
 export default function Item() {
     const { itemId } = useParams()
-    const { items, removeItem } = useItemsStorage()
+    const { items } = useStock()
     const item = items.find(item => item.id === itemId)
 
     if (!item) {
